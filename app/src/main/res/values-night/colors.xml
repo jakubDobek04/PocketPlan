@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="m3_primary">#FF83D5C5</color>
+    <color name="m3_on_primary">#FF003730</color>
+    <color name="m3_primary_container">#FF005046</color>
+    <color name="m3_on_primary_container">#FF9FF2E1</color>
+
+    <color name="m3_secondary">#FFB1CCC5</color>
+    <color name="m3_on_secondary">#FF1C3530</color>
+    <color name="m3_secondary_container">#FF334B46</color>
+    <color name="m3_on_secondary_container">#FFCDE8E1</color>
+
+    <color name="m3_tertiary">#FFACCAE5</color>
+    <color name="m3_on_tertiary">#FF133348</color>
+    <color name="m3_tertiary_container">#FF2C4A60</color>
+    <color name="m3_on_tertiary_container">#FFCAE6FF</color>
+
+    <color name="m3_background">#FF0E1513</color>
+    <color name="m3_on_background">#FFDEE4E1</color>
+    <color name="m3_surface">#FF0E1513</color>
+    <color name="m3_on_surface">#FFDEE4E1</color>
+    <color name="m3_surface_variant">#FF3F4946</color>
+    <color name="m3_on_surface_variant">#FFBEC9C5</color>
+
+    <color name="m3_surface_container_lowest">#FF090F0E</color>
+    <color name="m3_surface_container_low">#FF171D1B</color>
+    <color name="m3_surface_container">#FF1B211F</color>
+    <color name="m3_surface_container_high">#FF252B2A</color>
+    <color name="m3_surface_container_highest">#FF303634</color>
+
+    <color name="m3_outline">#FF899390</color>
+    <color name="m3_outline_variant">#FF3F4946</color>
+
+    <color name="m3_error">#FFFFB59E</color>
+    <color name="m3_on_error">#FF5F1F00</color>
+    <color name="m3_error_container">#FF7A2E00</color>
+    <color name="m3_on_error_container">#FFFFDBCC</color>
+</resources>
