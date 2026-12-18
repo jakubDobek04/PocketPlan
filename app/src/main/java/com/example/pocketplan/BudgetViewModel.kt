@@ -15,6 +15,8 @@ import com.example.pocketplan.data.toEntity
 import com.example.pocketplan.notifications.BudgetAlertChecker
 import com.example.pocketplan.notifications.NotificationPrefs
 import com.example.pocketplan.notifications.NotificationScheduler
+import com.example.pocketplan.ui.MAX_AMOUNT
+import com.example.pocketplan.ui.parseAmount
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import kotlinx.coroutines.Dispatchers
@@ -33,18 +35,30 @@ import java.util.Locale
 
 data class MonthlyExpense(val label: String, val amount: Double)
 
-/** Podsumowanie miesiąca liczone jednym przejściem po liście transakcji. */
 data class MonthSummary(
     val spent: Double,
     val income: Double,
     val limit: Double,
-    /** Saldo wszystkich zapisanych transakcji (przychody − wydatki od początku). */
     val totalBalance: Double
 ) {
     val balance: Double get() = income - spent
     val remaining: Double get() = if (limit > 0) (limit - spent).coerceAtLeast(0.0) else 0.0
     val overrun: Double get() = if (limit > 0) (spent - limit).coerceAtLeast(0.0) else 0.0
     val usedPercent: Float get() = if (limit > 0) (spent / limit * 100).toFloat().coerceAtLeast(0f) else 0f
+}
+data class TransactionValidation(
+    val amountError: String? = null,
+    val typeError: String? = null
+) {
+    val isValid: Boolean get() = amountError == null && typeError == null
+}
+
+data class SavingsGoalValidation(
+    val nameError: String? = null,
+    val targetError: String? = null
+) {
+    val isValid: Boolean get() = nameError == null && targetError == null
+    val message: String? get() = nameError ?: targetError
 }
 
 class BudgetViewModel(context: Context) : ViewModel() {
@@ -54,14 +68,9 @@ class BudgetViewModel(context: Context) : ViewModel() {
     private val gson = Gson()
     private val transactionDao: TransactionDao = PocketPlanDatabase.get(appContext).transactionDao()
 
-    /** Klucz bieżącego miesiąca w bazie (format `yyyy-MM`). */
     val currentMonthDbKey: String =
         SimpleDateFormat("yyyy-MM", Locale.US).format(Date())
 
-    /**
-     * `false` dopóki pierwsze dane z bazy nie trafią do UI. Pozwala uniknąć
-     * mignięcia pustego pulpitu („brak limitu/transakcji”) tuż po uruchomieniu.
-     */
     private val _isReady = MutableStateFlow(false)
     val isReady: StateFlow<Boolean> = _isReady.asStateFlow()
     private var transactionsLoaded = false
@@ -76,11 +85,9 @@ class BudgetViewModel(context: Context) : ViewModel() {
     private val _monthlyLimit = MutableStateFlow(0.0)
     val monthlyLimit: StateFlow<Double> = _monthlyLimit.asStateFlow()
 
-    /** Miesiąc wybrany w Ustawieniach do edycji limitu (format `yyyy-MM`). */
     private val _selectedMonthKey = MutableStateFlow(currentMonthDbKey)
     val selectedMonthKey: StateFlow<String> = _selectedMonthKey.asStateFlow()
 
-    /** Limit dla miesiąca wybranego w Ustawieniach. */
     private val _selectedMonthLimit = MutableStateFlow(0.0)
     val selectedMonthLimit: StateFlow<Double> = _selectedMonthLimit.asStateFlow()
 
@@ -113,7 +120,6 @@ class BudgetViewModel(context: Context) : ViewModel() {
     val budgetAlertThreshold: StateFlow<Int> = _budgetAlertThreshold.asStateFlow()
 
     init {
-        // Jednorazowe migracje i zapisy preferencji nie mogą blokować pierwszej klatki.
         viewModelScope.launch {
             withContext(Dispatchers.IO) {
                 importLegacyTransactionsIfNeeded()
@@ -152,15 +158,12 @@ class BudgetViewModel(context: Context) : ViewModel() {
             }
         }
 
-        // Synchronizacja zaplanowanego codziennego przypomnienia o wydatkach.
-        // WorkManager może inicjalizować się z opóźnieniem, więc robimy to poza wątkiem UI.
         viewModelScope.launch {
             withContext(Dispatchers.IO) {
                 NotificationScheduler.syncExpenseReminder(appContext, _expenseReminders.value)
             }
         }
 
-        // Ostrzeżenia o zbliżaniu się do limitu budżetowego (WF-08, RB-04).
         viewModelScope.launch {
             combine(
                 _transactions,
@@ -176,9 +179,8 @@ class BudgetViewModel(context: Context) : ViewModel() {
                     thresholdPercent = threshold
                 )
             }
-                // Odczyt preferencji i wysyłka powiadomienia nie blokują wątku UI.
                 .flowOn(Dispatchers.Default)
-                .collect { /* skutki uboczne: powiadomienia */ }
+                .collect { }
         }
     }
 
@@ -205,8 +207,6 @@ class BudgetViewModel(context: Context) : ViewModel() {
         if (inserted != -1L) return inserted.toInt()
         return transactionDao.getCategoryId(name) ?: 0
     }
-
-    /** Jednorazowe dodanie domyślnych kategorii na starcie (np. po świeżej instalacji). */
     private suspend fun ensureDefaultCategories() {
         if (sharedPrefs.getBoolean("default_categories_seeded_v1", false)) return
 
@@ -215,7 +215,6 @@ class BudgetViewModel(context: Context) : ViewModel() {
         sharedPrefs.edit().putBoolean("default_categories_seeded_v1", true).commit()
     }
 
-    /** Jednorazowe przeniesienie transakcji z JSON-a w SharedPreferences do Room. */
     private suspend fun importLegacyTransactionsIfNeeded() {
         if (sharedPrefs.getBoolean("transactions_migrated_to_room", false)) return
 
@@ -229,7 +228,7 @@ class BudgetViewModel(context: Context) : ViewModel() {
                     transactionDao.insert(tx.toEntity(categoryId))
                 }
             } catch (_: Exception) {
-                // Uszkodzone dane nie blokują uruchomienia aplikacji.
+
             }
         }
 
@@ -238,7 +237,7 @@ class BudgetViewModel(context: Context) : ViewModel() {
             .commit()
     }
 
-    /** Jednorazowe usunięcie wcześniej zaseedowanych transakcji testowych. */
+
     private suspend fun removeSeededDemoDataIfNeeded() {
         if (sharedPrefs.getBoolean("demo_data_removed_v1", false)) return
 
@@ -247,7 +246,31 @@ class BudgetViewModel(context: Context) : ViewModel() {
         sharedPrefs.edit().putBoolean("demo_data_removed_v1", true).commit()
     }
 
-    fun addTransaction(amount: Double, category: String, description: String, isExpense: Boolean, date: String) {
+    fun validateTransaction(amountInput: String, isExpense: Boolean?): TransactionValidation {
+        val amount = parseAmount(amountInput)
+        val amountValid = amount != null && amount > 0 && amount <= MAX_AMOUNT
+        return TransactionValidation(
+            amountError = if (amountValid) null
+            else "Podaj kwotę większą od 0",
+            typeError = if (isExpense != null) null else "Wybierz, czy to wydatek, czy przychód"
+        )
+    }
+
+    fun addTransaction(
+        amountInput: String,
+        category: String,
+        description: String,
+        isExpense: Boolean?,
+        date: String
+    ): TransactionValidation {
+        val result = validateTransaction(amountInput, isExpense)
+        val amount = parseAmount(amountInput)
+        if (!result.isValid || amount == null || isExpense == null) return result
+        saveNewTransaction(amount, category, description, isExpense, date)
+        return result
+    }
+
+    private fun saveNewTransaction(amount: Double, category: String, description: String, isExpense: Boolean, date: String) {
         viewModelScope.launch {
             transactionDao.insert(
                 TransactionEntity(
@@ -267,11 +290,35 @@ class BudgetViewModel(context: Context) : ViewModel() {
         }
     }
 
-    fun updateTransaction(id: Int, amount: Double, category: String, description: String, isExpense: Boolean, date: String) {
+    fun updateTransaction(
+        id: Int,
+        amountInput: String,
+        category: String,
+        description: String,
+        isExpense: Boolean?,
+        date: String
+    ): TransactionValidation {
+        val result = validateTransaction(amountInput, isExpense)
+        val amount = parseAmount(amountInput)
+        if (!result.isValid || amount == null || isExpense == null) return result
         viewModelScope.launch {
             val categoryId = ensureCategoryId(category)
             transactionDao.updateFields(id, amount, categoryId, description.trim(), isExpense, date)
         }
+        return result
+    }
+
+    fun validateMonthlyLimit(input: String): String? {
+        val value = parseAmount(input)
+        return if (value != null && value > 0 && value <= MAX_AMOUNT) null
+        else "Podaj poprawną kwotę"
+    }
+
+    fun saveMonthlyLimit(monthKey: String, input: String): Double? {
+        if (validateMonthlyLimit(input) != null) return null
+        val value = parseAmount(input) ?: return null
+        setMonthlyLimit(monthKey, value)
+        return value
     }
 
     fun setMonthlyLimit(monthKey: String, limit: Double) {
@@ -289,13 +336,10 @@ class BudgetViewModel(context: Context) : ViewModel() {
         }
     }
 
-    /** Przechodzi do poprzedniego miesiąca w edytorze limitu. */
     fun showPreviousMonth() = shiftSelectedMonth(-1)
 
-    /** Przechodzi do następnego miesiąca w edytorze limitu. */
     fun showNextMonth() = shiftSelectedMonth(1)
 
-    /** Wraca do bieżącego miesiąca w edytorze limitu. */
     fun selectCurrentMonth() {
         if (_selectedMonthKey.value == currentMonthDbKey) return
         _selectedMonthKey.value = currentMonthDbKey
@@ -319,11 +363,22 @@ class BudgetViewModel(context: Context) : ViewModel() {
             null
         }
 
-    // --- Cele oszczędnościowe ---
 
-    fun addSavingsGoal(name: String, target: Double, saved: Double) {
+    fun validateSavingsGoal(name: String, targetInput: String): SavingsGoalValidation {
+        val message = "Podaj nazwę i kwotę celu większą od 0"
+        val target = parseAmount(targetInput)
+        return SavingsGoalValidation(
+            nameError = if (name.isNotBlank()) null else message,
+            targetError = if (target != null && target > 0) null else message
+        )
+    }
+
+    fun addSavingsGoal(name: String, targetInput: String, savedInput: String): SavingsGoalValidation {
+        val result = validateSavingsGoal(name, targetInput)
+        val target = parseAmount(targetInput)
+        if (!result.isValid || target == null) return result
+        val saved = parseAmount(savedInput) ?: 0.0
         val clean = name.trim()
-        if (clean.isEmpty() || target <= 0) return
         viewModelScope.launch {
             transactionDao.insertSavingsGoal(
                 SavingsGoalEntity(
@@ -333,14 +388,19 @@ class BudgetViewModel(context: Context) : ViewModel() {
                 )
             )
         }
+        return result
     }
 
-    fun updateSavingsGoal(id: Int, name: String, target: Double, saved: Double) {
+    fun updateSavingsGoal(id: Int, name: String, targetInput: String, savedInput: String): SavingsGoalValidation {
+        val result = validateSavingsGoal(name, targetInput)
+        val target = parseAmount(targetInput)
+        if (!result.isValid || target == null) return result
+        val saved = parseAmount(savedInput) ?: 0.0
         val clean = name.trim()
-        if (clean.isEmpty() || target <= 0) return
         viewModelScope.launch {
             transactionDao.updateSavingsGoal(id, clean, target, saved.coerceAtLeast(0.0))
         }
+        return result
     }
 
     fun deleteSavingsGoal(id: Int) {
@@ -349,11 +409,16 @@ class BudgetViewModel(context: Context) : ViewModel() {
         }
     }
 
-    fun depositToSavingsGoal(id: Int, amount: Double) {
-        if (amount <= 0) return
+    fun depositToSavingsGoal(id: Int, amountInput: String, available: Double? = null): String? {
+        val amount = parseAmount(amountInput)
+        if (amount == null || amount <= 0 || (available != null && amount > available)) {
+            return if (available != null) "Podaj kwotę od 0 do %.2f zł".format(available)
+            else "Podaj kwotę większą od 0"
+        }
         viewModelScope.launch {
             transactionDao.adjustSavingsGoalSaved(id, amount)
         }
+        return null
     }
 
     fun setExpenseReminders(enabled: Boolean) {
@@ -362,7 +427,6 @@ class BudgetViewModel(context: Context) : ViewModel() {
         NotificationScheduler.syncExpenseReminder(appContext, enabled)
     }
 
-    /** Ustawia godzinę i minutę codziennego przypomnienia o wydatkach i planuje je ponownie. */
     fun setExpenseReminderTime(hour: Int, minute: Int) {
         val safeHour = hour.coerceIn(0, 23)
         val safeMinute = minute.coerceIn(0, 59)
@@ -388,7 +452,6 @@ class BudgetViewModel(context: Context) : ViewModel() {
         sharedPrefs.edit().putInt(NotificationPrefs.KEY_BUDGET_ALERT_THRESHOLD, value).apply()
     }
 
-    /** Ponownie sprawdza ostrzeżenie o budżecie (np. po nadaniu uprawnienia do powiadomień). */
     fun recheckBudgetAlert() {
         BudgetAlertChecker.checkAndNotify(
             context = appContext,
@@ -404,8 +467,6 @@ class BudgetViewModel(context: Context) : ViewModel() {
             transactionDao.clearAll()
         }
     }
-
-    // --- Zarządzanie kategoriami ---
 
     fun addCategory(name: String) {
         val clean = name.trim()
@@ -423,18 +484,12 @@ class BudgetViewModel(context: Context) : ViewModel() {
         }
     }
 
-    /** Usuwa kategorię tylko wtedy, gdy nie jest używana przez żadną transakcję. */
     fun deleteCategory(id: Int) {
         viewModelScope.launch {
             transactionDao.deleteCategoryIfUnused(id)
         }
     }
 
-    // --- Obliczenia (logika finansowa) ---
-    // Klucz miesiąca jest wyliczany wprost z tekstu daty (bez SimpleDateFormat dla każdej
-    // transakcji), więc obliczenia są szybkie także przy dłuższej historii.
-
-    /** Podsumowanie miesiąca `monthKey` (domyślnie bieżącego) dla pulpitu. */
     fun monthSummary(
         transactions: List<Transaction> = _transactions.value,
         limit: Double = _monthlyLimit.value,
@@ -452,10 +507,6 @@ class BudgetViewModel(context: Context) : ViewModel() {
         return MonthSummary(spent = spent, income = income, limit = limit, totalBalance = total)
     }
 
-    /**
-     * Wydatki według kategorii w miesiącu `monthKey` (domyślnie bieżącym),
-     * posortowane od największej kwoty.
-     */
     fun expensesByCategory(
         transactions: List<Transaction> = _transactions.value,
         monthKey: String = TransactionDates.currentMonthKey()
@@ -469,7 +520,6 @@ class BudgetViewModel(context: Context) : ViewModel() {
             .associate { it.key to it.value }
     }
 
-    /** Wydatki z ostatnich `months` miesięcy kalendarzowych, od najstarszego. */
     fun expensesByMonth(
         months: Int = 6,
         transactions: List<Transaction> = _transactions.value
@@ -481,7 +531,6 @@ class BudgetViewModel(context: Context) : ViewModel() {
         val keyFormat = SimpleDateFormat("yyyy-MM", Locale.US)
         val labelFormat = SimpleDateFormat("LLL yy", POLISH_LOCALE)
 
-        // Jedno przejście po liście zamiast filtrowania całej historii dla każdego miesiąca.
         val totals = transactions
             .filter { it.isExpense }
             .groupBy { TransactionDates.monthKey(it.date) }
@@ -498,7 +547,6 @@ class BudgetViewModel(context: Context) : ViewModel() {
     companion object {
         private val POLISH_LOCALE: Locale = Locale.Builder().setLanguage("pl").setRegion("PL").build()
 
-        /** Kategorie dostępne od pierwszego uruchomienia; użytkownik może nimi zarządzać. */
         val DEFAULT_CATEGORIES = listOf(
             "Jedzenie",
             "Transport",

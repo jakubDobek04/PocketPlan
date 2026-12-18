@@ -4,10 +4,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
-/**
- * Kolory danych nie są tokenami interfejsu, dlatego wykresy łączą role M3
- * z uzupełniającą paletą utrzymaną w chłodnej, bezróżowej tonacji.
- */
+
 @Composable
 fun chartColors(darkTheme: Boolean): List<Color> {
     val scheme = MaterialTheme.colorScheme

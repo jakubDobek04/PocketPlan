@@ -4,10 +4,6 @@ import android.content.Context
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 
-/**
- * Codzienne przypomnienie o regularnym zapisywaniu wydatków.
- * Wysyłane w ustawionej przez użytkownika porze dnia (domyślnie 20:00).
- */
 class ExpenseReminderWorker(
     appContext: Context,
     params: WorkerParameters
@@ -18,7 +14,6 @@ class ExpenseReminderWorker(
             NotificationPrefs.PREFS_NAME,
             Context.MODE_PRIVATE
         )
-        // Warunek ponownie sprawdzany w momencie uruchomienia (ustawienia mogły się zmienić).
         if (!prefs.getBoolean(NotificationPrefs.KEY_EXPENSE_REMINDERS, false)) {
             return Result.success()
         }

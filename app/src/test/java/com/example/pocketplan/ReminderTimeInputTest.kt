@@ -1,5 +1,8 @@
 package com.example.pocketplan
 
+import com.example.pocketplan.ui.filterReminderTimeInput
+import com.example.pocketplan.ui.parseReminderTime
+
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

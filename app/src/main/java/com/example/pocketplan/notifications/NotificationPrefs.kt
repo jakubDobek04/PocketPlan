@@ -1,6 +1,5 @@
 package com.example.pocketplan.notifications
 
-/** Wspólne nazwy pliku i kluczy SharedPreferences dla ustawień powiadomień. */
 object NotificationPrefs {
     const val PREFS_NAME = "PocketPlanData"
 

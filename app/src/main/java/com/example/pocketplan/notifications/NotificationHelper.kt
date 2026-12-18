@@ -15,7 +15,6 @@ import androidx.core.content.ContextCompat
 import com.example.pocketplan.MainActivity
 import com.example.pocketplan.R
 
-/** Tworzenie kanałów powiadomień i wysyłanie powiadomień lokalnych. */
 object NotificationHelper {
 
     const val CHANNEL_EXPENSE_REMINDERS = "expense_reminders"
@@ -23,8 +22,6 @@ object NotificationHelper {
 
     const val NOTIFICATION_ID_EXPENSE_REMINDER = 1001
     const val NOTIFICATION_ID_BUDGET_ALERT = 1002
-
-    /** Rejestruje kanały powiadomień (wymagane od Androida 8.0 / API 26). */
     fun ensureChannels(context: Context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
@@ -50,7 +47,6 @@ object NotificationHelper {
         )
     }
 
-    /** Czy aplikacja może teraz wyświetlać powiadomienia (uprawnienie + ustawienia systemowe). */
     fun canPostNotifications(context: Context): Boolean {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             val granted = ContextCompat.checkSelfPermission(
@@ -62,10 +58,6 @@ object NotificationHelper {
         return NotificationManagerCompat.from(context).areNotificationsEnabled()
     }
 
-    /**
-     * Powiadomienie-przypomnienie o regularnym zapisywaniu wydatków.
-     * Zwraca true, gdy powiadomienie zostało faktycznie wyświetlone.
-     */
     @SuppressLint("MissingPermission")
     fun postExpenseReminder(context: Context): Boolean {
         ensureChannels(context)
@@ -91,10 +83,6 @@ object NotificationHelper {
         }.getOrDefault(false)
     }
 
-    /**
-     * Powiadomienie o zbliżaniu się do limitu budżetowego lub jego przekroczeniu.
-     * Zwraca true, gdy powiadomienie zostało faktycznie wyświetlone.
-     */
     @SuppressLint("MissingPermission")
     fun postBudgetAlert(
         context: Context,

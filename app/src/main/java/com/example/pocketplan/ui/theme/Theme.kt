@@ -12,10 +12,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 
-/**
- * Material 3 – wariant Tonal Spot wygenerowany z oficjalnego narzędzia kolorów.
- * Miętowo-tealowa zieleń, chłodna stal i błękit; bez różu, lawendy i śliwki.
- */
 private val LightColors = lightColorScheme(
     primary = Color(0xFF006B5E),
     onPrimary = Color(0xFFFFFFFF),

@@ -50,8 +50,6 @@ abstract class PocketPlanDatabase : RoomDatabase() {
 private fun migrate3To4(): Migration {
     return object : Migration(3, 4) {
         override fun migrate(db: SupportSQLiteDatabase) {
-            // Wiele celów oszczędnościowych: dotychczasowy pojedynczy cel
-            // staje się pierwszym wpisem nowej tabeli z automatycznym id.
             db.execSQL(
                 """
                 CREATE TABLE IF NOT EXISTS `savings_goals_new` (
@@ -81,8 +79,6 @@ private fun migrate2To3(): Migration {
 
     return object : Migration(2, 3) {
         override fun migrate(db: SupportSQLiteDatabase) {
-            // Dotychczasowy limit był wspólny dla wszystkich miesięcy –
-            // przenosimy go do bieżącego miesiąca.
             db.execSQL(
                 """
                 CREATE TABLE IF NOT EXISTS `budget_limits_new` (

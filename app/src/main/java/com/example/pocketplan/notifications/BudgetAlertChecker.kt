@@ -4,11 +4,6 @@ import android.content.Context
 import com.example.pocketplan.Transaction
 import com.example.pocketplan.TransactionDates
 
-/**
- * Sprawdza, czy wykorzystanie miesięcznego limitu budżetu osiągnęło progu powiadomienia
- * i wysyła ostrzeżenie. Każdy próg powiadomienia jest zgłaszany raz w miesiącu kalendarzowym;
- * gdy wykorzystanie spadnie poniżej progu, znacznik jest resetowany.
- */
 object BudgetAlertChecker {
 
     fun checkAndNotify(
@@ -32,7 +27,7 @@ object BudgetAlertChecker {
         val usedPercent = spent / limit * 100.0
         val sentKey = "$monthKey|$thresholdPercent"
 
-        if (usedPercent >= thresholdPercent) {
+        if (usedPercent > thresholdPercent) {
             if (prefs.getString(NotificationPrefs.KEY_BUDGET_ALERT_SENT, null) != sentKey) {
                 val posted = NotificationHelper.postBudgetAlert(context, usedPercent, spent, limit)
                 if (posted) {

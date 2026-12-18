@@ -7,12 +7,10 @@ import androidx.work.WorkManager
 import java.util.Calendar
 import java.util.concurrent.TimeUnit
 
-/** Planowanie i anulowanie cyklicznych powiadomień (WorkManager). */
 object NotificationScheduler {
 
     private const val EXPENSE_REMINDER_WORK_NAME = "expense_reminder_daily"
 
-    /** Włącza lub wyłącza codzienne przypomnienie o zapisywaniu wydatków. */
     fun syncExpenseReminder(context: Context, enabled: Boolean) {
         if (enabled) {
             scheduleExpenseReminder(context)
@@ -21,10 +19,6 @@ object NotificationScheduler {
         }
     }
 
-    /**
-     * Planuje codzienne przypomnienie (okres 24 h). Godzina i minuta są odczytywane z ustawień,
-     * pierwsze uruchomienie następuje w najbliższym wystąpieniu ustawionej pory dnia.
-     */
     fun scheduleExpenseReminder(context: Context) {
         val prefs = context.applicationContext.getSharedPreferences(
             NotificationPrefs.PREFS_NAME,
@@ -49,13 +43,11 @@ object NotificationScheduler {
             )
     }
 
-    /** Anuluje codzienne przypomnienie. */
     fun cancelExpenseReminder(context: Context) {
         WorkManager.getInstance(context.applicationContext)
             .cancelUniqueWork(EXPENSE_REMINDER_WORK_NAME)
     }
 
-    /** Liczba milisekund do najbliższego wystąpienia podanej pory dnia (`hour`:`minute`). */
     fun millisUntilNextReminder(
         now: Calendar = Calendar.getInstance(),
         hour: Int = NotificationPrefs.DEFAULT_EXPENSE_REMINDER_HOUR,

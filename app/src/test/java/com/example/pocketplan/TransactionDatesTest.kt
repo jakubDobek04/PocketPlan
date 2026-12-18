@@ -29,7 +29,6 @@ class TransactionDatesTest {
 
     @Test
     fun monthSummary_matchesProjectExample() {
-        // Przykład z założeń projektu: limit 1500 zł, wydatki 900 zł → 60%, zostaje 600 zł.
         val summary = MonthSummary(spent = 900.0, income = 0.0, limit = 1500.0, totalBalance = -900.0)
         assertEquals(60f, summary.usedPercent, 0.001f)
         assertEquals(600.0, summary.remaining, 0.001)
