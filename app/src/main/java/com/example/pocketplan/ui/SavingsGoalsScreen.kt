@@ -340,7 +340,6 @@ internal fun SavingsGoalFormDialog(
                         errorMessage = null
                     },
                     label = { Text("Nazwa celu") },
-                    placeholder = { Text("np. Nowy telefon") },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true
                 )

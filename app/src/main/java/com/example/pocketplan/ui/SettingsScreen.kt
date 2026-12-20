@@ -73,7 +73,7 @@ fun SettingsScreen(
         }
     }
     val successColor = if (MaterialTheme.colorScheme.background.luminance() > 0.5f) {
-        Color(0xFF2E7D32)
+        Color(0xFF1B6E2A)
     } else {
         Color(0xFF81C784)
     }

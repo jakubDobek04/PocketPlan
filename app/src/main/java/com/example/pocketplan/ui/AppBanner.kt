@@ -32,7 +32,7 @@ internal fun BannerMessage(text: String, isError: Boolean, modifier: Modifier = 
         content = if (light) Color(0xFFB71C1C) else Color(0xFFFFCDD2)
     } else {
         background = if (light) Color(0xFFE8F5E9) else Color(0xFF1B3A1F)
-        border = if (light) Color(0xFF4CAF50) else Color(0xFF66BB6A)
+        border = if (light) Color(0xFF1B6E2A) else Color(0xFF66BB6A)
         content = if (light) Color(0xFF1B5E20) else Color(0xFFA5D6A7)
     }
     Box(

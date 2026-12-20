@@ -155,7 +155,7 @@ fun DashboardScreen(
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(8.dp))
                     .background(Color(0xFFE8F5E9))
-                    .border(1.dp, Color(0xFF4CAF50), RoundedCornerShape(8.dp))
+                    .border(1.dp, Color(0xFF1B6E2A), RoundedCornerShape(8.dp))
                     .padding(horizontal = 12.dp, vertical = 10.dp)
             ) {
                 Text(

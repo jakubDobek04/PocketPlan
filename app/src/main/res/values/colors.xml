@@ -1,42 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="m3_primary">#FF006B5E</color>
+    <color name="m3_primary">#FF1B6E2A</color>
     <color name="m3_on_primary">#FFFFFFFF</color>
-    <color name="m3_primary_container">#FF9FF2E1</color>
-    <color name="m3_on_primary_container">#FF00201B</color>
+    <color name="m3_primary_container">#FFB7F0A8</color>
+    <color name="m3_on_primary_container">#FF002204</color>
 
-    <color name="m3_secondary">#FF4A635E</color>
+    <color name="m3_secondary">#FF4C662B</color>
     <color name="m3_on_secondary">#FFFFFFFF</color>
-    <color name="m3_secondary_container">#FFCDE8E1</color>
-    <color name="m3_on_secondary_container">#FF06201B</color>
+    <color name="m3_secondary_container">#FFCDEDA3</color>
+    <color name="m3_on_secondary_container">#FF102000</color>
 
-    <color name="m3_tertiary">#FF446279</color>
+    <color name="m3_tertiary">#FF8A5100</color>
     <color name="m3_on_tertiary">#FFFFFFFF</color>
-    <color name="m3_tertiary_container">#FFCAE6FF</color>
-    <color name="m3_on_tertiary_container">#FF001E30</color>
+    <color name="m3_tertiary_container">#FFFFDDB8</color>
+    <color name="m3_on_tertiary_container">#FF2C1600</color>
 
     <!-- Stałe kolory tła – używane, gdy użytkownik wymusi motyw inny niż systemowy. -->
-    <color name="m3_background_light">#FFF4FBF8</color>
-    <color name="m3_background_dark">#FF0E1513</color>
+    <color name="m3_background_light">#FFF7FBF3</color>
+    <color name="m3_background_dark">#FF101410</color>
 
-    <color name="m3_background">#FFF4FBF8</color>
-    <color name="m3_on_background">#FF171D1B</color>
-    <color name="m3_surface">#FFF4FBF8</color>
-    <color name="m3_on_surface">#FF171D1B</color>
-    <color name="m3_surface_variant">#FFDAE5E1</color>
-    <color name="m3_on_surface_variant">#FF3F4946</color>
+    <color name="m3_background">#FFF7FBF3</color>
+    <color name="m3_on_background">#FF0A0D0A</color>
+    <color name="m3_surface">#FFF7FBF3</color>
+    <color name="m3_on_surface">#FF0A0D0A</color>
+    <color name="m3_surface_variant">#FFDDE6D8</color>
+    <color name="m3_on_surface_variant">#FF1F261E</color>
 
     <color name="m3_surface_container_lowest">#FFFFFFFF</color>
-    <color name="m3_surface_container_low">#FFEFF5F2</color>
-    <color name="m3_surface_container">#FFE9EFEC</color>
-    <color name="m3_surface_container_high">#FFE3EAE6</color>
-    <color name="m3_surface_container_highest">#FFDEE4E1</color>
+    <color name="m3_surface_container_low">#FFF1F6EC</color>
+    <color name="m3_surface_container">#FFEBF1E6</color>
+    <color name="m3_surface_container_high">#FFE5EBE0</color>
+    <color name="m3_surface_container_highest">#FFDFE5DB</color>
 
-    <color name="m3_outline">#FF6F7976</color>
-    <color name="m3_outline_variant">#FFBEC9C5</color>
+    <color name="m3_outline">#FF6F7A6C</color>
+    <color name="m3_outline_variant">#FFC0C9BC</color>
 
-    <color name="m3_error">#FFA93B00</color>
+    <color name="m3_error">#FFBA1A1A</color>
     <color name="m3_on_error">#FFFFFFFF</color>
-    <color name="m3_error_container">#FFFFDBCC</color>
-    <color name="m3_on_error_container">#FF3A0F00</color>
+    <color name="m3_error_container">#FFFFDAD6</color>
+    <color name="m3_on_error_container">#FF410002</color>
 </resources>
