@@ -7,6 +7,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -34,15 +35,19 @@ fun MainAppScreen(
         editTransactionId?.let { id -> transactions.firstOrNull { it.id == id } }
     }
 
-    val snackbarHostState = remember { SnackbarHostState() }
-    val scope = rememberCoroutineScope()
+    var banner by remember { mutableStateOf<AppBanner?>(null) }
+    var bannerCounter by remember { mutableIntStateOf(0) }
+    LaunchedEffect(banner) {
+        if (banner != null) {
+            kotlinx.coroutines.delay(4000)
+            banner = null
+        }
+    }
     val destination = destinations[selectedTab]
 
-    fun showMessage(message: String) {
-        scope.launch {
-            snackbarHostState.currentSnackbarData?.dismiss()
-            snackbarHostState.showSnackbar(message)
-        }
+    fun showMessage(message: String, isError: Boolean = false) {
+        bannerCounter++
+        banner = AppBanner(bannerCounter, message, isError)
     }
 
     var deleteTransactionId by rememberSaveable { mutableStateOf<Int?>(null) }
@@ -91,7 +96,7 @@ fun MainAppScreen(
                         selectedTab = 0
                         if (currentTx != null) {
                             showAddedBanner = false
-                            showMessage("Zapisano zmiany")
+                            showMessage("✓ Zapisano zmiany")
                         } else {
                             showAddedBanner = true
                         }
@@ -116,7 +121,7 @@ fun MainAppScreen(
                 vm.removeTransaction(tx.id)
                 deleteTransactionId = null
                 showAddedBanner = false
-                showMessage("Usunięto transakcję")
+                showMessage("✓ Usunięto transakcję")
             }
         )
         return
@@ -152,10 +157,10 @@ fun MainAppScreen(
                     text = { Text("Dodaj transakcję") }
                 )
             }
-        },
-        snackbarHost = { SnackbarHost(snackbarHostState) }
+        }
     ) { padding ->
-        BoxWithConstraints(modifier = Modifier.padding(padding)) {
+        Box(modifier = Modifier.padding(padding)) {
+        BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
             val useNavigationRail = maxWidth >= 600.dp
 
             if (useNavigationRail) {
@@ -188,7 +193,7 @@ fun MainAppScreen(
                         onDeleteTransaction = { transaction -> requestDelete(transaction) },
                         onOpenGoals = { selectedTab = 2 },
                         onOpenSettings = { selectedTab = 3 },
-                        onMessage = { message -> showMessage(message) },
+                        onMessage = { message, isError -> showMessage(message, isError) },
                         showAddedBanner = showAddedBanner,
                         onAddedBannerDismiss = { showAddedBanner = false },
                         modifier = Modifier
@@ -206,12 +211,22 @@ fun MainAppScreen(
                     onDeleteTransaction = { transaction -> requestDelete(transaction) },
                     onOpenGoals = { selectedTab = 2 },
                         onOpenSettings = { selectedTab = 3 },
-                    onMessage = { message -> showMessage(message) },
+                    onMessage = { message, isError -> showMessage(message, isError) },
                     showAddedBanner = showAddedBanner,
                     onAddedBannerDismiss = { showAddedBanner = false },
                     modifier = Modifier.fillMaxSize()
                 )
             }
+        }
+        banner?.let { current ->
+            BannerMessage(
+                text = current.text,
+                isError = current.isError,
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .padding(horizontal = 16.dp, vertical = 8.dp)
+            )
+        }
         }
     }
 }
@@ -226,7 +241,7 @@ internal fun AppScreenContent(
     onDeleteTransaction: (Transaction) -> Unit,
     onOpenGoals: () -> Unit,
     onOpenSettings: () -> Unit,
-    onMessage: (String) -> Unit,
+    onMessage: (String, Boolean) -> Unit,
     showAddedBanner: Boolean = false,
     onAddedBannerDismiss: () -> Unit = {},
     modifier: Modifier = Modifier

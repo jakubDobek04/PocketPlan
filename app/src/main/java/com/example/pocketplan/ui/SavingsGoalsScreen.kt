@@ -21,7 +21,7 @@ import com.example.pocketplan.*
 @Composable
 fun SavingsGoalsScreen(
     vm: BudgetViewModel,
-    onMessage: (String) -> Unit,
+    onMessage: (String, Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val goals by vm.savingsGoals.collectAsState()
@@ -155,7 +155,7 @@ fun SavingsGoalsScreen(
                 val result = vm.addSavingsGoal(name, target, saved)
                 if (result.isValid) {
                     showAddDialog = false
-                    onMessage("Dodano cel „${name.trim()}”")
+                    onMessage("✓ Dodano cel „${name.trim()}”", false)
                 }
                 result
             }
@@ -174,7 +174,7 @@ fun SavingsGoalsScreen(
                 val result = vm.updateSavingsGoal(goal.id, name, target, saved)
                 if (result.isValid) {
                     goalToEdit = null
-                    onMessage("Zapisano cel „${name.trim()}”")
+                    onMessage("✓ Zapisano cel „${name.trim()}”", false)
                 }
                 result
             }
@@ -192,7 +192,7 @@ fun SavingsGoalsScreen(
                 val error = vm.depositToSavingsGoal(goal.id, amountInput, goal.remaining)
                 if (error == null) {
                     goalToDeposit = null
-                    onMessage("Odłożono ${formatMoney(parseAmount(amountInput) ?: 0.0)} na „${goal.name}”")
+                    onMessage("✓ Odłożono ${formatMoney(parseAmount(amountInput) ?: 0.0)} na „${goal.name}”", false)
                 }
                 error
             }
@@ -218,7 +218,7 @@ fun SavingsGoalsScreen(
                     onClick = {
                         vm.deleteSavingsGoal(goal.id)
                         goalToDelete = null
-                        onMessage("Usunięto cel „${goal.name}”")
+                        onMessage("✓ Cel „${goal.name}” został usunięty", false)
                     },
                     colors = ButtonDefaults.textButtonColors(
                         contentColor = MaterialTheme.colorScheme.error

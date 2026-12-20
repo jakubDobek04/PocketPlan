@@ -47,7 +47,7 @@ fun SettingsScreen(
     darkTheme: Boolean,
     onDarkThemeChange: (Boolean) -> Unit,
     onOpenGoals: () -> Unit,
-    onMessage: (String) -> Unit,
+    onMessage: (String, Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val selectedMonthKey by vm.selectedMonthKey.collectAsState()
@@ -283,7 +283,7 @@ fun SettingsScreen(
                         onClick = {
                             vm.setMonthlyLimit(selectedMonthKey, 0.0)
                             limitInput = ""; limitSuccess = null
-                            onMessage("Limit na ${monthLabelFromKey(selectedMonthKey)} został usunięty")
+                            onMessage("✓ Limit na ${monthLabelFromKey(selectedMonthKey)} został usunięty", false)
                         },
                         colors = ButtonDefaults.outlinedButtonColors(
                             contentColor = MaterialTheme.colorScheme.error
@@ -313,13 +313,13 @@ fun SettingsScreen(
                     onClick = {
                         val clean = newCategoryName.trim()
                         when {
-                            clean.isEmpty() -> onMessage("Podaj nazwę kategorii")
+                            clean.isEmpty() -> onMessage("Podaj nazwę kategorii", true)
                             categories.any { it.name.equals(clean, ignoreCase = true) } ->
-                                onMessage("Kategoria „$clean” już istnieje")
+                                onMessage("Kategoria „$clean” już istnieje", true)
                             else -> {
                                 vm.addCategory(clean)
                                 newCategoryName = ""
-                                onMessage("Dodano kategorię „$clean”")
+                                onMessage("✓ Dodano kategorię „$clean”", false)
                             }
                         }
                     }
@@ -453,13 +453,13 @@ fun SettingsScreen(
                 fun saveReminderTime() {
                     val time = parseReminderTime(reminderTimeInput)
                     if (time == null) {
-                        onMessage("Podaj godzinę w formacie GG:MM, np. 20:30")
+                        onMessage("Podaj godzinę w formacie GG:MM, np. 20:30", true)
                         return
                     }
                     vm.setExpenseReminderTime(time.first, time.second)
                     reminderTimeInput = "%02d:%02d".format(time.first, time.second)
                     focusManager.clearFocus()
-                    onMessage("Przypomnienie ustawione na ${reminderTimeInput}")
+                    onMessage("✓ Przypomnienie ustawione na ${reminderTimeInput}", false)
                 }
 
                 Row(
@@ -643,7 +643,7 @@ fun SettingsScreen(
                     onClick = {
                         vm.clearAllTransactions()
                         showClearDataDialog = false
-                        onMessage("Usunięto wszystkie transakcje")
+                        onMessage("Wszystkie transakcje zostały usunięte", true)
                     },
                     colors = ButtonDefaults.textButtonColors(
                         contentColor = MaterialTheme.colorScheme.error
@@ -679,13 +679,13 @@ fun SettingsScreen(
                     onClick = {
                         val clean = renameInput.trim()
                         when {
-                            clean.isEmpty() -> onMessage("Podaj nazwę kategorii")
+                            clean.isEmpty() -> onMessage("Podaj nazwę kategorii", true)
                             categories.any { it.id != item.id && it.name.equals(clean, ignoreCase = true) } ->
-                                onMessage("Kategoria „$clean” już istnieje")
+                                onMessage("Kategoria „$clean” już istnieje", true)
                             else -> {
                                 vm.renameCategory(item.id, clean)
                                 categoryToRename = null
-                                onMessage("Zmieniono nazwę kategorii")
+                                onMessage("✓ Zmieniono nazwę kategorii", false)
                             }
                         }
                     }
@@ -720,7 +720,7 @@ fun SettingsScreen(
                     onClick = {
                         vm.deleteCategory(item.id)
                         categoryToDelete = null
-                        onMessage("Usunięto kategorię „${item.name}”")
+                        onMessage("✓ Usunięto kategorię „${item.name}”", false)
                     },
                     colors = ButtonDefaults.textButtonColors(
                         contentColor = MaterialTheme.colorScheme.error

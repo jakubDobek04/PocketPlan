@@ -1,0 +1,361 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<sim-project version="15.21" multi-file="no" uid="simp0ee65d6a358a47908ee66e4e8b75aaae" creation-date="11/23/2026 08:40:41">
+  <meta>
+    <name>(Project)</name>
+    <authors> </authors>
+    <description />
+  </meta>
+  <counters models="1">
+    <entity-names>
+      <counter>
+        <item-type type-id="class" type="Class" />
+        <value>5</value>
+      </counter>
+      <counter>
+        <item-type stereotype="enumeration" type-id="enumeration" type="Enumeration" />
+        <value>2</value>
+      </counter>
+      <counter>
+        <item-type type-id="enumeration" type="Enumeration" />
+        <value>1</value>
+      </counter>
+    </entity-names>
+    <entity-ids>
+      <counter>
+        <item-type type-id="class" type="Class" />
+        <value>6</value>
+      </counter>
+      <counter>
+        <item-type type-id="property" type="Property" />
+        <value>36</value>
+      </counter>
+      <counter>
+        <item-type type-id="relationship" type="Association" />
+        <value>11</value>
+      </counter>
+      <counter>
+        <item-type type-id="enumeration" type="Enumeration" />
+        <value>4</value>
+      </counter>
+    </entity-ids>
+    <diagrams>
+      <counter>
+        <type>SoftwareIdeasModeler.Core.Diagrams.UmlDiagrams.UmlClassDiagram</type>
+        <value>1</value>
+      </counter>
+    </diagrams>
+    <fields>
+      <counter>
+        <type>SoftwareIdeasModeler.Core.DiagramItems.Fields.OperationField</type>
+        <value>12</value>
+      </counter>
+      <counter>
+        <type>SoftwareIdeasModeler.Core.DiagramItems.Fields.EnumerationItemField</type>
+        <value>12</value>
+      </counter>
+    </fields>
+  </counters>
+  <alias-groups />
+  <management uid="md-ff860a1dd0a34fc8bd32501eedb2410d" name="" task-id-sequence="0">
+    <working-schedule uid="ws-cf9f63677a964bb2be9c2bf75a1d45bc" hours="8" monday="8" tuesday="8" wednesday="8" thursday="8" friday="8" saturday="0" sunday="0" />
+    <persons>
+      <person id="">
+        <first-name />
+        <last-name />
+        <role />
+        <e-mail />
+        <phone-number />
+        <description />
+        <color>#00000000</color>
+        <working-schedule uid="ws-6fed2432b406436e84551e038254856c" hours="8" monday="8" tuesday="8" wednesday="8" thursday="8" friday="8" saturday="0" sunday="0" />
+      </person>
+    </persons>
+    <teams />
+    <sprints />
+    <projects />
+    <modules />
+    <tasks />
+    <to-dos />
+  </management>
+  <glossary id="glsr-9aff6f56c0644cc4948e5873c47c4d00" name="" order-index="-1" />
+  <types default="UML">
+    <type-sets>
+      <type-set file="UmlTypes.xml" />
+    </type-sets>
+    <custom-types>
+      <parameters />
+      <types>
+        <type id="Int" name="Int" />
+        <type id="Class:237790649a0f43a38555c560f4b38954" name="TypTransakcji" class-ref="237790649a0f43a38555c560f4b38954" />
+        <type id="Double" name="Double" />
+        <type id="Class:2e9d11c73ffa4296909ef41bd82c8e7c" name="Kategoria" class-ref="2e9d11c73ffa4296909ef41bd82c8e7c" />
+        <type id="Class:4980db82a2ca4d90891fdadedc3cc151" name="Transakcja" class-ref="4980db82a2ca4d90891fdadedc3cc151" />
+        <type id="Class:62a87be2cb664b8c9325d56703814f89" name="Budżet" class-ref="62a87be2cb664b8c9325d56703814f89" />
+        <type id="Class:e0b247aa28ad4d54bf77d64d661dc4fc" name="CelOszczędnościowy" class-ref="e0b247aa28ad4d54bf77d64d661dc4fc" />
+      </types>
+    </custom-types>
+  </types>
+  <items>
+    <item id="44df418eb9a04819955fea1c4917bfa3" cid="PROP035" type="property" owner="fa119866d33b438db594f79f46b7d57b" creation-date="11/23/2026 19:04:54" visibility="undefined">
+      <structural-feature multiplicity="0..1" type="CelOszczędnościowy" type-id="Class:e0b247aa28ad4d54bf77d64d661dc4fc" />
+    </item>
+    <item id="f85cb0f6f6994e92ba096069ce5f7f2a" cid="PROP032" type="property" owner="a70bb5647bf742a984706a472f70b199" creation-date="11/23/2026 19:03:40" visibility="undefined">
+      <structural-feature multiplicity="0..*" type="Transakcja" type-id="Class:4980db82a2ca4d90891fdadedc3cc151" />
+    </item>
+    <item id="353242200dea4f428528b297d4ca14ea" cid="PROP019" type="property" owner="001287467aa643ffab4b94e449812634" creator="" creation-date="11/23/2026 09:06:12" visibility="undefined">
+      <structural-feature multiplicity="1" />
+    </item>
+    <item id="36a6192919d9425c8b0455aca2c03116" cid="PROP016" type="property" owner="f6a83727b7594608a069713613676706" creator="" creation-date="11/23/2026 09:00:10" visibility="undefined">
+      <structural-feature multiplicity="1" type="Budżet" type-id="Class:62a87be2cb664b8c9325d56703814f89" />
+    </item>
+    <item id="32e90ab6a7214e9f974ef270a0f5efbe" cid="PROP033" type="property" owner="a70bb5647bf742a984706a472f70b199" creation-date="11/23/2026 19:03:40" visibility="undefined">
+      <structural-feature multiplicity="1" />
+    </item>
+    <item id="9ab2ce8d649b46c2ab98074313546865" cid="PROP034" type="property" owner="fa119866d33b438db594f79f46b7d57b" creation-date="11/23/2026 19:04:54" visibility="undefined">
+      <structural-feature multiplicity="1" type="Budżet" type-id="Class:62a87be2cb664b8c9325d56703814f89" />
+    </item>
+    <item id="1bacf6bd50d2480eab0a90f3db81491f" cid="PROP018" type="property" owner="001287467aa643ffab4b94e449812634" creator="" creation-date="11/23/2026 09:06:12" visibility="undefined">
+      <structural-feature multiplicity="0..*" type="Transakcja" type-id="Class:4980db82a2ca4d90891fdadedc3cc151" />
+    </item>
+    <item id="e9d52bc3b7ad4529b75846518d274531" cid="PROP017" type="property" owner="f6a83727b7594608a069713613676706" creator="" creation-date="11/23/2026 09:00:10" visibility="undefined">
+      <structural-feature multiplicity="0..*" type="Transakcja" type-id="Class:4980db82a2ca4d90891fdadedc3cc151" />
+    </item>
+  </items>
+  <models>
+    <model id="p81a9cf5a54894867aff89985accd8056_886624422" name="Model1" namespace="" order-index="1">
+      <meta>
+        <authors>
+          <author> </author>
+        </authors>
+        <description />
+        <creation-date>11/23/2026 08:40:43</creation-date>
+        <change-date>01/01/0001 00:00:00</change-date>
+        <revision-count>0</revision-count>
+        <version />
+      </meta>
+      <abstract-items />
+      <sub-models />
+      <diagram type="uml-class" id="pce6dbe15354d440fac374eee44f56cf5_328933761" name="ClassDiagram1" order-index="1" uid="" name-style="" auto-routed-paths="false" default-line-style="default" view-location="-125,86">
+        <style>
+          <background-color index="1" color="#FFFFFFFF" />
+          <background-color index="2" color="#FFFFFFFF" />
+          <background-type type="solid" />
+        </style>
+        <meta>
+          <authors>
+            <author> </author>
+          </authors>
+          <description />
+          <creation-date>11/23/2026 08:40:43</creation-date>
+          <change-date>11/23/2026 19:04:54</change-date>
+          <revision-count>0</revision-count>
+          <version />
+        </meta>
+        <abstract-items>
+          <item id="71b50842b36d413bb2294a54df81e698" cid="PROP024" type="property" name="id" owner="e0b247aa28ad4d54bf77d64d661dc4fc" creation-date="11/23/2026 18:58:44" visibility="private">
+            <structural-feature type="Int" type-id="Int" />
+          </item>
+          <item id="d42fec95103d4a5982a0e8bb60397aee" cid="PROP008" type="property" name="limitMiesięczny" owner="62a87be2cb664b8c9325d56703814f89" creator="" creation-date="11/23/2026 08:55:48" visibility="private">
+            <structural-feature type="Double" type-id="Double" />
+          </item>
+          <item id="a081d507c4ca47e8beca5ddc56060c90" cid="PROP006" type="property" name="opis" owner="4980db82a2ca4d90891fdadedc3cc151" creator="" creation-date="11/23/2026 08:48:28" visibility="private">
+            <structural-feature type="String" type-id="Uml.String" />
+          </item>
+          <item id="2aa94bf4b80445a7804c577ec3ca74f5" cid="PROP005" type="property" name="kategoria" owner="4980db82a2ca4d90891fdadedc3cc151" creator="" creation-date="11/23/2026 08:48:07" visibility="private">
+            <structural-feature type="String" type-id="Uml.String" />
+          </item>
+          <item id="09ddbd031dcf49bba541e6cd4eb2185e" cid="PROP009" type="property" name="aktualneWydatki" owner="62a87be2cb664b8c9325d56703814f89" creator="" creation-date="11/23/2026 08:56:07" visibility="private">
+            <structural-feature type="Double" type-id="Double" />
+          </item>
+          <item id="364cb216675f4a03a8d2907e2bd3c618" cid="PROP010" type="property" name="miesiąc" owner="62a87be2cb664b8c9325d56703814f89" creator="" creation-date="11/23/2026 08:56:38" visibility="private">
+            <structural-feature type="String" type-id="Uml.String" />
+          </item>
+          <item id="9c0beb56b22c43ca994b108e1b4ba86f" cid="PROP026" type="property" name="kwotaDocelowa" owner="e0b247aa28ad4d54bf77d64d661dc4fc" creation-date="11/23/2026 18:59:00" visibility="private">
+            <structural-feature type="Double" type-id="Double" />
+          </item>
+          <item id="62a87be2cb664b8c9325d56703814f89" cid="C002" type="class" name="Budżet" creator="" creation-date="11/23/2026 08:52:01" visibility="undefined">
+            <owned-items />
+            <attributes>
+              <attribute id="a023ef8269e82410fb9266bda2d819849202" cid="PROP007" name="id" creation-date="11/23/2026 08:55:26" property-ref="699333a9906f492bb6442e08a257944e" />
+              <attribute id="ad224cb37524b48f9a6da6ad835d1b01c129" cid="PROP008" name="limitMiesięczny" creation-date="11/23/2026 08:55:48" property-ref="d42fec95103d4a5982a0e8bb60397aee" />
+              <attribute id="a339a4759c5084aee9e503675d1670385169" cid="PROP009" name="aktualneWydatki" creation-date="11/23/2026 08:56:07" property-ref="09ddbd031dcf49bba541e6cd4eb2185e" />
+              <attribute id="a0d63013436cd41359ab872c047a71c1c584" cid="PROP010" name="miesiąc" creation-date="11/23/2026 08:56:38" property-ref="364cb216675f4a03a8d2907e2bd3c618" />
+            </attributes>
+            <operations>
+              <operation id="o318d0f11762243a78bb0f71c47d7b365815" cid="OP005" name="ustawLimit" creation-date="11/23/2026 08:56:56" type="" type-id="" visibility="public" />
+              <operation id="of310d1ea793c4ebda80c4f54cb9c1df3887" cid="OP006" name="aktualizujWydatki" creation-date="11/23/2026 08:57:03" type="" type-id="" visibility="public" />
+              <operation id="oda262809019b44d89bbb563ae79aa918983" cid="OP007" name="sprawdźWykorzystanie" creation-date="11/23/2026 08:57:25" type="" type-id="" visibility="public" />
+            </operations>
+          </item>
+          <item id="4980db82a2ca4d90891fdadedc3cc151" cid="C001" type="class" name="Transakcja" creator="" creation-date="11/23/2026 08:41:34" visibility="undefined">
+            <owned-items />
+            <attributes>
+              <attribute id="a3b46855149684907b553616326f9f1c2371" cid="PROP001" name="id" creation-date="11/23/2026 08:46:10" property-ref="eb3a97b7c6294fa59b66ce5046db4a59" />
+              <attribute id="af356b09785bb40489f5c18f5805749c0214" cid="PROP002" name="kwota" creation-date="11/23/2026 08:46:26" property-ref="5bedb57ee1974752bedb9bd387298572" />
+              <attribute id="ab66a9bceb069415a918451605c4e18b6779" cid="PROP003" name="data" creation-date="11/23/2026 08:47:15" property-ref="3454994a8404421fb423bd94bbb4c4bb" />
+              <attribute id="aed041422d19d4bd0b5f439c1cba83db2139" cid="PROP004" name="typ" creation-date="11/23/2026 08:47:28" property-ref="394b1f68866e4cc89fa5e74e303d71c3" />
+              <attribute id="a3c680a2d633547a986d04cc70286c77a441" cid="PROP005" name="kategoria" creation-date="11/23/2026 08:48:07" property-ref="2aa94bf4b80445a7804c577ec3ca74f5" />
+              <attribute id="aa083f50dfaef44148aaa27a8782cb317105" cid="PROP006" name="opis" creation-date="11/23/2026 08:48:28" property-ref="a081d507c4ca47e8beca5ddc56060c90" />
+            </attributes>
+            <operations>
+              <operation id="od1adf627838c4a8b905b08058f5b2edc302" cid="OP002" name="dodajTransakcję" creation-date="11/23/2026 08:53:12" type="" type-id="" visibility="public" />
+              <operation id="oca3ba833f9874729a40a0602dd663a0b525" cid="OP003" name="edytujTransakcję" creation-date="11/23/2026 08:53:29" type="" type-id="" visibility="public" />
+              <operation id="of798d46377244daf9d5b5bba836a9494453" cid="OP004" name="usuńTransakcję" creation-date="11/23/2026 08:53:38" type="" type-id="" visibility="public" />
+              <operation id="oc1c99d485d294bcaaeded941b79141bf614" cid="OP008" name="pokażSzczegóły" creation-date="11/23/2026 18:56:38" type="" type-id="" visibility="public" />
+            </operations>
+          </item>
+          <item id="237790649a0f43a38555c560f4b38954" cid="E003" type="enumeration" name="TypTransakcji" creation-date="11/23/2026 19:02:26" visibility="undefined">
+            <stereotypes>
+              <stereotype name="enumeration" />
+            </stereotypes>
+            <stereotype-instances>
+              <stereotype id="237790649a0f43a38555c560f4b38954_enumeration_c" type="enumeration" creation-date="11/23/2026 19:02:26" ref="" />
+            </stereotype-instances>
+            <enumeration-items>
+              <enumeration-item id="a293444cff4df4ea79a993f1a09fd5899298" cid="ENI004" name="wydatek" creation-date="11/23/2026 19:02:33" />
+              <enumeration-item id="ad6aa77e7775741169fda389f27bfbffb964" cid="ENI005" name="przychód" creation-date="11/23/2026 19:02:33" />
+            </enumeration-items>
+          </item>
+          <item id="3454994a8404421fb423bd94bbb4c4bb" cid="PROP003" type="property" name="data" owner="4980db82a2ca4d90891fdadedc3cc151" creator="" creation-date="11/23/2026 08:47:15" visibility="private">
+            <structural-feature type="String" type-id="Uml.String" />
+          </item>
+          <item id="fa119866d33b438db594f79f46b7d57b" cid="REL010" type="relationship" creation-date="11/23/2026 19:04:54" from="62a87be2cb664b8c9325d56703814f89" to="e0b247aa28ad4d54bf77d64d661dc4fc" visibility="package">
+            <owned-items />
+            <relation from="62a87be2cb664b8c9325d56703814f89" to="e0b247aa28ad4d54bf77d64d661dc4fc" derived="false">
+              <start-role id="umlar-6cf7e641-ece2-43a4-8c21-5bf8fdba9d07" name="" navigability="" association-type="association" visibility="private" property-ref="9ab2ce8d649b46c2ab98074313546865" />
+              <end-role id="umlar-81f53c33-ee3c-4bd7-a0a3-36bc4cd28a23" name="" navigability="" association-type="association" visibility="private" property-ref="44df418eb9a04819955fea1c4917bfa3" />
+            </relation>
+          </item>
+          <item id="394b1f68866e4cc89fa5e74e303d71c3" cid="PROP004" type="property" name="typ" owner="4980db82a2ca4d90891fdadedc3cc151" creator="" creation-date="11/23/2026 08:47:28" visibility="private">
+            <structural-feature type="Boolean" type-id="Uml.Boolean" />
+          </item>
+          <item id="f6a83727b7594608a069713613676706" cid="REL003" type="relationship" creator="" creation-date="11/23/2026 09:00:10" from="62a87be2cb664b8c9325d56703814f89" to="4980db82a2ca4d90891fdadedc3cc151" visibility="package">
+            <owned-items />
+            <relation from="62a87be2cb664b8c9325d56703814f89" to="4980db82a2ca4d90891fdadedc3cc151" derived="false">
+              <start-role id="umlar-e910cf69-f059-44c8-88c6-2e3eadcd5d85" name="" navigability="" association-type="association" visibility="private" property-ref="36a6192919d9425c8b0455aca2c03116" />
+              <end-role id="umlar-2ebb0598-0434-4a88-a186-6215804a1b04" name="" navigability="" association-type="association" visibility="private" property-ref="e9d52bc3b7ad4529b75846518d274531" />
+            </relation>
+          </item>
+          <item id="001287467aa643ffab4b94e449812634" cid="REL004" type="relationship" creator="" creation-date="11/23/2026 09:06:12" from="4980db82a2ca4d90891fdadedc3cc151" to="2e9d11c73ffa4296909ef41bd82c8e7c" visibility="package">
+            <owned-items />
+            <relation from="4980db82a2ca4d90891fdadedc3cc151" to="2e9d11c73ffa4296909ef41bd82c8e7c" derived="false">
+              <start-role id="umlar-35d49b51-e93c-4474-9108-9b4d5ed70b85" name="" navigability="" association-type="association" visibility="undefined" property-ref="1bacf6bd50d2480eab0a90f3db81491f" />
+              <end-role id="umlar-2b88f84b-a0b1-41fa-b2f1-365812f9cf87" name="" navigability="" association-type="association" visibility="undefined" property-ref="353242200dea4f428528b297d4ca14ea" />
+            </relation>
+          </item>
+          <item id="699333a9906f492bb6442e08a257944e" cid="PROP007" type="property" name="id" owner="62a87be2cb664b8c9325d56703814f89" creator="" creation-date="11/23/2026 08:55:26" visibility="private">
+            <structural-feature type="String" type-id="Uml.String" />
+          </item>
+          <item id="eb3a97b7c6294fa59b66ce5046db4a59" cid="PROP001" type="property" name="id" owner="4980db82a2ca4d90891fdadedc3cc151" creator="" creation-date="11/23/2026 08:46:10" visibility="private">
+            <structural-feature type="Int" type-id="Int" />
+          </item>
+          <item id="5df01eac07674663ba73d45728472aad" cid="PROP027" type="property" name="kwotaZebrana" owner="e0b247aa28ad4d54bf77d64d661dc4fc" creation-date="11/23/2026 18:59:11" visibility="private">
+            <structural-feature type="Double" type-id="Double" />
+          </item>
+          <item id="e0b247aa28ad4d54bf77d64d661dc4fc" cid="C004" type="class" name="CelOszczędnościowy" creation-date="11/23/2026 18:58:15" visibility="undefined">
+            <owned-items />
+            <attributes>
+              <attribute id="a01f5fc9693b4426cab2644d994572c85733" cid="PROP024" name="id" creation-date="11/23/2026 18:58:44" property-ref="71b50842b36d413bb2294a54df81e698" />
+              <attribute id="af04757a56ccb4a948a5dcf18cf579eb9232" cid="PROP025" name="nazwa" creation-date="11/23/2026 18:58:51" property-ref="9e7a0a7205a7435cb4576ea192b9272d" />
+              <attribute id="ac67d6c71e6ce424e81fa1ff77d7e3f50611" cid="PROP026" name="kwotaDocelowa" creation-date="11/23/2026 18:59:00" property-ref="9c0beb56b22c43ca994b108e1b4ba86f" />
+              <attribute id="a69f0b310af4743499f639fb8ac92a326287" cid="PROP027" name="kwotaZebrana" creation-date="11/23/2026 18:59:11" property-ref="5df01eac07674663ba73d45728472aad" />
+            </attributes>
+            <operations>
+              <operation id="o1c76a24c788f4b8886920c4a524e810761" cid="OP009" name="ustawCel" creation-date="11/23/2026 18:59:34" type="" type-id="" visibility="public" />
+              <operation id="ob933c6a04d6d4f6c91b81c4f16e1c1f8258" cid="OP010" name="dodajŚrodki" creation-date="11/23/2026 18:59:43" type="" type-id="" visibility="public" />
+              <operation id="o64bebed6000d4e87817b182accfaeac6287" cid="OP011" name="sprawdźPostęp" creation-date="11/23/2026 18:59:54" type="" type-id="" visibility="public" />
+            </operations>
+          </item>
+          <item id="5bedb57ee1974752bedb9bd387298572" cid="PROP002" type="property" name="kwota" owner="4980db82a2ca4d90891fdadedc3cc151" creator="" creation-date="11/23/2026 08:46:26" visibility="private">
+            <structural-feature type="Double" type-id="Double" />
+          </item>
+          <item id="2e9d11c73ffa4296909ef41bd82c8e7c" cid="E001" type="enumeration" name="Kategoria" creator="" creation-date="11/23/2026 09:02:02" visibility="undefined">
+            <stereotypes>
+              <stereotype name="enumeration" />
+            </stereotypes>
+            <stereotype-instances>
+              <stereotype id="2e9d11c73ffa4296909ef41bd82c8e7c_enumeration_c" type="enumeration" creation-date="11/23/2026 09:02:02" ref="" />
+            </stereotype-instances>
+            <enumeration-items>
+              <enumeration-item id="abbf4a529bf46432f8722f8fe56ec1fb5407" cid="ENI006" name="jedzenie" creation-date="11/23/2026 09:15:31" />
+              <enumeration-item id="af4df03e7cd7d4afb9c7998b805efbb6e234" cid="ENI007" name="transport" creation-date="11/23/2026 09:15:31" />
+              <enumeration-item id="a988f6c8460c74fd7a67fd0a78fb0f813188" cid="ENI008" name="rachunki" creation-date="11/23/2026 09:15:31" />
+              <enumeration-item id="a47bed81339064289aa7c8d13ae89d1f6814" cid="ENI009" name="rozrywka" creation-date="11/23/2026 09:15:31" />
+              <enumeration-item id="ad8c13a5ecdf5419b9177168834da31ba362" cid="ENI010" name="zdrowie" creation-date="11/23/2026 09:15:31" />
+              <enumeration-item id="af151cc28aabe4a598db750a19d36cde9888" cid="ENI011" name="zakupy" creation-date="11/23/2026 09:15:31" />
+            </enumeration-items>
+          </item>
+          <item id="a70bb5647bf742a984706a472f70b199" cid="REL009" type="relationship" creation-date="11/23/2026 19:03:40" from="4980db82a2ca4d90891fdadedc3cc151" to="237790649a0f43a38555c560f4b38954" visibility="package">
+            <owned-items />
+            <relation from="4980db82a2ca4d90891fdadedc3cc151" to="237790649a0f43a38555c560f4b38954" derived="false">
+              <start-role id="umlar-738e5430-7130-4775-aa46-20d8b1f363b4" name="" navigability="" association-type="association" visibility="undefined" property-ref="f85cb0f6f6994e92ba096069ce5f7f2a" />
+              <end-role id="umlar-74248570-af6f-497b-8913-8a13b94a6458" name="" navigability="" association-type="association" visibility="undefined" property-ref="32e90ab6a7214e9f974ef270a0f5efbe" />
+            </relation>
+          </item>
+          <item id="9e7a0a7205a7435cb4576ea192b9272d" cid="PROP025" type="property" name="nazwa" owner="e0b247aa28ad4d54bf77d64d661dc4fc" creation-date="11/23/2026 18:58:51" visibility="private">
+            <structural-feature type="String" type-id="Uml.String" />
+          </item>
+        </abstract-items>
+        <layer id="1144c79decae4aff97ec234972fdf212" name="Default" visible="true" enabled="true" locked="false">
+          <item id="4980db82a2ca4d90891fdadedc3cc151" iid="34f6176904a445818c3715a500b5953e" show-fields="true" creation-date="11/23/2026 08:41:34" order-index="0" type="entity">
+            <layout ax="628" ay="75" awidth="191" aheight="229" x="628" y="75" width="191" height="166" />
+            <classifier />
+            <class />
+          </item>
+          <item id="62a87be2cb664b8c9325d56703814f89" iid="cb7a0a57092e43a88ca36c99114f6c16" show-fields="true" creation-date="11/23/2026 08:52:01" order-index="1" type="entity">
+            <layout ax="89" ay="75" awidth="191" aheight="172" x="89" y="75" width="191" height="172" />
+            <classifier />
+            <class />
+          </item>
+          <item id="f6a83727b7594608a069713613676706" iid="cffbd99bb8c54ac5b5dbaa5b45b99ec0" creation-date="11/23/2026 09:00:10" order-index="2" type="relation">
+            <layout start-role-position="21.367037,13.251636" end-role-position="27.88052,-20.98554" start-multiplicity-position="25,-15" end-multiplicity-position="21.367044,13.251621" line-style="oblique" lock-start-point="true" lock-end-point="true" lock-to-fields="false" auto-path="" x1="280" y1="134" x2="628" y2="223" start-border-pos="0.33648255813953487" end-border-pos="0.4119047619047619" start-local-pos="59" end-local-pos="136" name-position="0,20">
+              <points>
+                <point x="280" y="134" />
+                <point x="628" y="223" />
+              </points>
+            </layout>
+            <relation from="62a87be2cb664b8c9325d56703814f89" from-iid="cb7a0a57092e43a88ca36c99114f6c16" to="4980db82a2ca4d90891fdadedc3cc151" to-iid="34f6176904a445818c3715a500b5953e" />
+          </item>
+          <item id="2e9d11c73ffa4296909ef41bd82c8e7c" iid="23511b043cbd4a348794c7c51e6c9f6e" creation-date="11/23/2026 09:02:02" order-index="3" type="entity">
+            <layout ax="734" ay="577" awidth="140" aheight="180" x="734" y="577" width="140" height="180" />
+          </item>
+          <item id="001287467aa643ffab4b94e449812634" iid="8dcc6a25139143c5af1359607c5db829" creation-date="11/23/2026 09:06:12" order-index="4" type="relation">
+            <layout start-role-position="25,15" end-role-position="25,-15" start-multiplicity-position="25,-15" end-multiplicity-position="25,15" line-style="oblique" lock-start-point="true" lock-end-point="true" lock-to-fields="false" auto-path="" x1="724" y1="304" x2="804" y2="577" start-border-pos="0.625" end-border-pos="0.125" start-local-pos="70" end-local-pos="70" name-position="0,20">
+              <points>
+                <point x="724" y="304" />
+                <point x="804" y="577" />
+              </points>
+            </layout>
+            <relation from="4980db82a2ca4d90891fdadedc3cc151" from-iid="34f6176904a445818c3715a500b5953e" to="2e9d11c73ffa4296909ef41bd82c8e7c" to-iid="23511b043cbd4a348794c7c51e6c9f6e" />
+          </item>
+          <item id="e0b247aa28ad4d54bf77d64d661dc4fc" iid="b53690b313a64c1a8b9b3babcb55db32" show-fields="true" creation-date="11/23/2026 18:58:15" order-index="5" type="entity">
+            <layout ax="17" ay="534" awidth="222" aheight="182" x="17" y="534" width="222" height="182" />
+            <classifier />
+            <class />
+          </item>
+          <item id="237790649a0f43a38555c560f4b38954" iid="3367415121444346a490ca1c5e620ae7" creation-date="11/23/2026 19:02:26" order-index="7" type="entity">
+            <layout ax="391" ay="512" awidth="140" aheight="100" x="391" y="512" width="140" height="100" />
+          </item>
+          <item id="a70bb5647bf742a984706a472f70b199" iid="1fb360d1d4e54633a6a2aa769ce6e0da" creation-date="11/23/2026 19:03:40" order-index="8" type="relation">
+            <layout start-role-position="28.486225,14.300421" end-role-position="21.687536,-13.45529" start-multiplicity-position="25,-15" end-multiplicity-position="25,15" line-style="oblique" lock-start-point="true" lock-end-point="true" lock-to-fields="false" auto-path="" x1="628" y1="304" x2="531" y2="512" start-border-pos="0.75" end-border-pos="0.25" start-local-pos="229" end-local-pos="0" name-position="0,20">
+              <points>
+                <point x="628" y="304" />
+                <point x="531" y="512" />
+              </points>
+            </layout>
+            <relation from="4980db82a2ca4d90891fdadedc3cc151" from-iid="34f6176904a445818c3715a500b5953e" to="237790649a0f43a38555c560f4b38954" to-iid="3367415121444346a490ca1c5e620ae7" />
+          </item>
+          <item id="fa119866d33b438db594f79f46b7d57b" iid="9316de458be74468a922a9e850445a06" creation-date="11/23/2026 19:04:54" order-index="9" type="relation">
+            <layout start-role-position="25,15" end-role-position="19.979465,-11.504625" start-multiplicity-position="25,-15" end-multiplicity-position="25,15" line-style="oblique" lock-start-point="true" lock-end-point="true" lock-to-fields="false" auto-path="" x1="89" y1="236" x2="128" y2="534" start-border-pos="0.7667151162790697" end-border-pos="0.125" start-local-pos="161" end-local-pos="111" name-position="0,20">
+              <points>
+                <point x="89" y="236" />
+                <point x="128" y="534" />
+              </points>
+            </layout>
+            <relation from="62a87be2cb664b8c9325d56703814f89" from-iid="cb7a0a57092e43a88ca36c99114f6c16" to="e0b247aa28ad4d54bf77d64d661dc4fc" to-iid="b53690b313a64c1a8b9b3babcb55db32" />
+          </item>
+        </layer>
+      </diagram>
+    </model>
+  </models>
+</sim-project>
