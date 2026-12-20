@@ -16,10 +16,8 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
-/** Komunikat wyświetlany jako baner (zastępuje czarny snackbar). */
 internal data class AppBanner(val id: Int, val text: String, val isError: Boolean)
 
-/** Zielony (sukces) lub czerwony (błąd) baner, czytelny w trybie jasnym i ciemnym. */
 @Composable
 internal fun BannerMessage(text: String, isError: Boolean, modifier: Modifier = Modifier) {
     val light = MaterialTheme.colorScheme.background.luminance() > 0.5f
